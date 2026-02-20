@@ -1,0 +1,15 @@
+import sqlite3
+import pandas as pd
+
+# Nolasa CSV failu
+df = pd.read_csv("aptauja.csv")
+
+# Izveido SQLite datubāzi
+conn = sqlite3.connect("aptauja.db")
+
+# Ieliek datus tabulā
+df.to_sql("respondenti", conn, if_exists="replace", index=False)
+
+conn.close()
+
+print("Datubāze aptauja.db veiksmīgi izveidota!")
